@@ -1,0 +1,209 @@
+/**
+ * Site content for Robin JoLeady.
+ *
+ * Update tracks, photographs, show dates, and booking contact here.
+ * Leave `shows` empty until real dates are confirmed.
+ * Leave booking email and phone null until those details are confirmed.
+ */
+
+export type NavItem = {
+  id: string;
+  label: string;
+};
+
+export const nav = [
+  { id: "bio", label: "Bio & Awards" },
+  { id: "music", label: "Music" },
+  { id: "photos", label: "Photos" },
+  { id: "shows", label: "Shows" },
+  { id: "booking", label: "Booking" },
+] as const satisfies readonly NavItem[];
+
+export const artist = {
+  name: "Robin JoLeady",
+  first: "Robin",
+  last: "JoLeady",
+  subtitle: "Rocky Mountain Country Singer-Songwriter",
+  kicker: "Multi-award winning",
+  heroLine: "Dynamic country vocals inspired by life in the Rocky Mountains.",
+  bio: "Multi-award winning singer-songwriter Robin JoLeady delivers dynamic country vocals inspired by life in the Rocky Mountains. Robin has opened for country greats including John Anderson, Sawyer Brown, and many more. She has also performed numerous times at Nissi\u2019s with Mark Cormican and the Starwood John Denver Tribute Band. While she\u2019s earned her own spotlight from the Rockies to the grandstands, it doesn\u2019t hurt that a flair for a great country melody runs in the family\u2014just ask her cousin, Vince Gill.",
+};
+
+export const highlights = [
+  "Opened for John Anderson & Sawyer Brown",
+  "Frequent performer at Nissi\u2019s with Mark Cormican & the Starwood John Denver Tribute Band",
+  "Multi-award winning Rocky Mountain vocalist",
+] as const;
+
+export type Track = {
+  id: string;
+  title: string;
+  src: string;
+  /** Master duration in seconds, used before the file's metadata loads. */
+  duration: number;
+};
+
+export const tracks: Track[] = [
+  {
+    id: "crazy",
+    title: "Crazy",
+    src: "/music/track-1.mp3",
+    duration: 177.502041,
+  },
+  {
+    id: "walkin-after-midnight",
+    title: "Walkin' After Midnight",
+    src: "/music/track-2.mp3",
+    duration: 279.588571,
+  },
+];
+
+export type Photo = {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  /** Short label under the thumbnail. */
+  label: string;
+  /** Full caption in the lightbox and for assistive tech. */
+  caption: string;
+  objectPosition: string;
+};
+
+export const photos: Photo[] = [
+  {
+    id: "doorway",
+    src: "/photos/07-doorway-full-length.jpg",
+    width: 1800,
+    height: 2700,
+    label: "In the timber doorway",
+    caption:
+      "Robin JoLeady in a rustic wooden doorway, with a cream hat, concho belt, turquoise pendant, and brown boots.",
+    objectPosition: "center center",
+  },
+  {
+    id: "courtyard",
+    src: "/photos/01-adobe-courtyard-twilight.jpg",
+    width: 2400,
+    height: 1600,
+    label: "Adobe courtyard at twilight",
+    caption:
+      "Adobe courtyard at twilight, with a crescent moon, timber balcony, and longhorn skull.",
+    objectPosition: "center 30%",
+  },
+  {
+    id: "skull",
+    src: "/photos/06-skull-adobe-wall.jpg",
+    width: 2400,
+    height: 1600,
+    label: "Cattle skull on adobe",
+    caption: "A white cattle skull mounted on a sun-baked adobe wall.",
+    objectPosition: "center 46%",
+  },
+  {
+    id: "looking",
+    src: "/photos/03-portrait-hat-looking-left.jpg",
+    width: 2000,
+    height: 1334,
+    label: "Looking aside",
+    caption:
+      "Robin JoLeady looking aside in a cream cowboy hat and turquoise necklace, framed by a timber beam.",
+    objectPosition: "40% 34%",
+  },
+  {
+    id: "glance",
+    src: "/photos/04-portrait-hat-glance.jpg",
+    width: 2000,
+    height: 1334,
+    label: "A sideways glance",
+    caption:
+      "Robin JoLeady glancing sideways in a cowboy hat and turquoise jewelry, framed by a timber beam.",
+    objectPosition: "44% 34%",
+  },
+  {
+    id: "smiling",
+    src: "/photos/05-portrait-hat-smiling.jpg",
+    width: 2000,
+    height: 1334,
+    label: "Turquoise and a cream hat",
+    caption:
+      "Robin JoLeady smiling in a cowboy hat and turquoise jewelry, framed by a timber beam.",
+    objectPosition: "48% 32%",
+  },
+  {
+    id: "awards",
+    src: "/photos/02-robin-with-awards.jpg",
+    width: 2000,
+    height: 1948,
+    label: "With her awards",
+    caption:
+      "Robin JoLeady seated with Colorado and North America Country Music Association awards beneath a brick arch.",
+    objectPosition: "center center",
+  },
+  {
+    id: "ledge",
+    src: "/photos/08-adobe-ledge-hat-down.jpg",
+    width: 2200,
+    height: 1466,
+    label: "On the adobe ledge",
+    caption:
+      "Robin JoLeady seated on an adobe ledge, holding her cowboy hat brim down, in turquoise and brown boots.",
+    objectPosition: "76% 42%",
+  },
+];
+
+export type ShowDate = {
+  /** What visitors should read, for example "June 12, 2026". */
+  date: string;
+  venue: string;
+  location: string;
+  details?: string;
+};
+
+/** Confirmed dates only. An empty list renders the announcement. */
+export const shows: ShowDate[] = [];
+
+export const showsAnnouncement = {
+  title: "Upcoming Shows",
+  lead: "New dates across Colorado and the Rocky Mountains will be announced here soon.",
+  prompt: "Interested in bringing Robin to your venue or event?",
+  action: "Reach out below.",
+};
+
+export const bookingOverview =
+  "Concert halls, festivals, fairs and grandstands, private events, and tribute nights.";
+
+export const offerings = [
+  {
+    title: "Concert halls",
+    detail: "Seated rooms and listening stages.",
+  },
+  {
+    title: "Festivals",
+    detail: "Festival bills and outdoor stages.",
+  },
+  {
+    title: "Fairs & grandstands",
+    detail: "Fairgrounds, grandstands, and open-air dates.",
+  },
+  {
+    title: "Private events",
+    detail: "Private gatherings that call for a live country set.",
+  },
+  {
+    title: "Tribute nights",
+    detail: "Shared bills, including the John Denver nights at Nissi\u2019s.",
+  },
+] as const;
+
+/** Set email and phone when booking contact details are confirmed. */
+export const bookingContact: {
+  email: string | null;
+  phone: string | null;
+} = {
+  email: null,
+  phone: null,
+};
+
+export const bookingNotice =
+  "Direct booking contact details are being finalized and will be posted here shortly.";
