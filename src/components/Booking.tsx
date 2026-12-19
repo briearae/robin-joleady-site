@@ -14,7 +14,7 @@ export function Booking() {
     <section id="booking" className="section band-paper" aria-labelledby="booking-title">
       <div className="booking-layout mx-auto w-[min(1120px,calc(100%-2.5rem))]">
         <div className="booking-intro">
-          <SectionHeading index="05" id="booking-title" title="Booking" lede={bookingOverview} />
+          <SectionHeading id="booking-title" title="Booking" lede={bookingOverview} />
         </div>
         <aside className="contact-slot" aria-label="Booking contact">
           <p className="slot-kicker">Email & phone</p>

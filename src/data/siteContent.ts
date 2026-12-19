@@ -63,9 +63,7 @@ export type Photo = {
   src: string;
   width: number;
   height: number;
-  /** Short label under the thumbnail. */
-  label: string;
-  /** Full caption in the lightbox and for assistive tech. */
+  /** Description for assistive tech and the lightbox. */
   caption: string;
   objectPosition: string;
 };
@@ -76,7 +74,6 @@ export const photos: Photo[] = [
     src: "/photos/07-doorway-full-length.jpg",
     width: 1800,
     height: 2700,
-    label: "In the timber doorway",
     caption:
       "Robin JoLeady in a rustic wooden doorway, with a cream hat, concho belt, turquoise pendant, and brown boots.",
     objectPosition: "center center",
@@ -86,7 +83,6 @@ export const photos: Photo[] = [
     src: "/photos/01-adobe-courtyard-twilight.jpg",
     width: 2400,
     height: 1600,
-    label: "Adobe courtyard at twilight",
     caption:
       "Adobe courtyard at twilight, with a crescent moon, timber balcony, and longhorn skull.",
     objectPosition: "center 30%",
@@ -96,7 +92,6 @@ export const photos: Photo[] = [
     src: "/photos/06-skull-adobe-wall.jpg",
     width: 2400,
     height: 1600,
-    label: "Cattle skull on adobe",
     caption: "A white cattle skull mounted on a sun-baked adobe wall.",
     objectPosition: "center 46%",
   },
@@ -105,7 +100,6 @@ export const photos: Photo[] = [
     src: "/photos/03-portrait-hat-looking-left.jpg",
     width: 2000,
     height: 1334,
-    label: "Looking aside",
     caption:
       "Robin JoLeady looking aside in a cream cowboy hat and turquoise necklace, framed by a timber beam.",
     objectPosition: "40% 34%",
@@ -115,7 +109,6 @@ export const photos: Photo[] = [
     src: "/photos/04-portrait-hat-glance.jpg",
     width: 2000,
     height: 1334,
-    label: "A sideways glance",
     caption:
       "Robin JoLeady glancing sideways in a cowboy hat and turquoise jewelry, framed by a timber beam.",
     objectPosition: "44% 34%",
@@ -125,7 +118,6 @@ export const photos: Photo[] = [
     src: "/photos/05-portrait-hat-smiling.jpg",
     width: 2000,
     height: 1334,
-    label: "Turquoise and a cream hat",
     caption:
       "Robin JoLeady smiling in a cowboy hat and turquoise jewelry, framed by a timber beam.",
     objectPosition: "48% 32%",
@@ -135,7 +127,6 @@ export const photos: Photo[] = [
     src: "/photos/02-robin-with-awards.jpg",
     width: 2000,
     height: 1948,
-    label: "With her awards",
     caption:
       "Robin JoLeady seated with Colorado and North America Country Music Association awards beneath a brick arch.",
     objectPosition: "center center",
@@ -145,7 +136,6 @@ export const photos: Photo[] = [
     src: "/photos/08-adobe-ledge-hat-down.jpg",
     width: 2200,
     height: 1466,
-    label: "On the adobe ledge",
     caption:
       "Robin JoLeady seated on an adobe ledge, holding her cowboy hat brim down, in turquoise and brown boots.",
     objectPosition: "76% 42%",

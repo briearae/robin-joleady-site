@@ -6,7 +6,7 @@ export function Shows() {
   return (
     <section id="shows" className="section shows-band" aria-labelledby="shows-title">
       <div className="mx-auto w-[min(46rem,calc(100%-2.5rem))]">
-        <SectionHeading index="04" id="shows-title" title={showsAnnouncement.title} />
+        <SectionHeading id="shows-title" title={showsAnnouncement.title} />
         {shows.length === 0 ? (
           <>
             <div className="rules" aria-hidden="true">

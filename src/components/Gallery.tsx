@@ -108,7 +108,7 @@ export function Gallery() {
   return (
     <section id="photos" className="section band-paper" aria-labelledby="photos-title">
       <div className="mx-auto w-[min(1200px,calc(100%-2rem))]">
-        <SectionHeading index="03" id="photos-title" title="Photos" lede="Promo photographs." />
+        <SectionHeading id="photos-title" title="Photos" lede="Promo photographs." />
         <div className="gallery-stack">
           <div className="feature-row">
             {feature.map((id) => (
@@ -144,7 +144,7 @@ export function Gallery() {
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="lightbox-caption"
+          aria-label={openPhoto.caption}
           onClick={(event) => {
             if (event.target === event.currentTarget) close();
           }}
@@ -168,14 +168,11 @@ export function Gallery() {
             <button type="button" className="icon-btn lb-prev" onClick={() => stepRef.current(-1)} aria-label="Previous photograph">
               <IconChevron direction="left" />
             </button>
-            <img src={openPhoto.src} alt="" width={openPhoto.width} height={openPhoto.height} />
+            <img src={openPhoto.src} alt={openPhoto.caption} width={openPhoto.width} height={openPhoto.height} />
             <button type="button" className="icon-btn lb-next" onClick={() => stepRef.current(1)} aria-label="Next photograph">
               <IconChevron direction="right" />
             </button>
           </div>
-          <p id="lightbox-caption" className="lightbox-caption">
-            {openPhoto.caption}
-          </p>
           <p className="sr-only" aria-live="polite">
             {announce}
           </p>
@@ -219,7 +216,6 @@ function Shot({
           decoding="async"
         />
       </button>
-      <figcaption aria-hidden="true">{photo.label}</figcaption>
     </figure>
   );
 }

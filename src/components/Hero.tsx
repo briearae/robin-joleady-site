@@ -50,7 +50,6 @@ export function Hero() {
             style={{ objectPosition: courtyard.objectPosition }}
             decoding="async"
           />
-          <figcaption aria-hidden="true">{courtyard.label}</figcaption>
         </figure>
       ) : null}
     </section>

@@ -17,12 +17,10 @@ export function Bio() {
               loading="lazy"
               decoding="async"
             />
-            <figcaption aria-hidden="true">{awards.label}</figcaption>
           </figure>
         ) : null}
         <div>
           <SectionHeading
-            index="01"
             id="bio-title"
             title="Bio & Awards"
             lede="From the Rockies to the grandstands."
