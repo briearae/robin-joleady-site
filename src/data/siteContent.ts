@@ -66,6 +66,8 @@ export type Photo = {
   /** Description for assistive tech and the lightbox. */
   caption: string;
   objectPosition: string;
+  /** Shown in the Photos gallery. Hero and bio photographs can stay out of that grid. */
+  gallery: boolean;
 };
 
 export const photos: Photo[] = [
@@ -77,6 +79,7 @@ export const photos: Photo[] = [
     caption:
       "Robin JoLeady in a rustic wooden doorway, with a cream hat, concho belt, turquoise pendant, and brown boots.",
     objectPosition: "center center",
+    gallery: true,
   },
   {
     id: "courtyard",
@@ -86,6 +89,7 @@ export const photos: Photo[] = [
     caption:
       "Adobe courtyard at twilight, with a crescent moon, timber balcony, and longhorn skull.",
     objectPosition: "center 30%",
+    gallery: false,
   },
   {
     id: "skull",
@@ -94,6 +98,7 @@ export const photos: Photo[] = [
     height: 1600,
     caption: "A white cattle skull mounted on a sun-baked adobe wall.",
     objectPosition: "center 46%",
+    gallery: false,
   },
   {
     id: "looking",
@@ -103,6 +108,7 @@ export const photos: Photo[] = [
     caption:
       "Robin JoLeady looking aside in a cream cowboy hat and turquoise necklace, framed by a timber beam.",
     objectPosition: "40% 34%",
+    gallery: true,
   },
   {
     id: "glance",
@@ -112,6 +118,7 @@ export const photos: Photo[] = [
     caption:
       "Robin JoLeady glancing sideways in a cowboy hat and turquoise jewelry, framed by a timber beam.",
     objectPosition: "44% 34%",
+    gallery: true,
   },
   {
     id: "smiling",
@@ -121,6 +128,7 @@ export const photos: Photo[] = [
     caption:
       "Robin JoLeady smiling in a cowboy hat and turquoise jewelry, framed by a timber beam.",
     objectPosition: "48% 32%",
+    gallery: true,
   },
   {
     id: "awards",
@@ -130,6 +138,7 @@ export const photos: Photo[] = [
     caption:
       "Robin JoLeady seated with Colorado and North America Country Music Association awards beneath a brick arch.",
     objectPosition: "center center",
+    gallery: false,
   },
   {
     id: "ledge",
@@ -139,8 +148,16 @@ export const photos: Photo[] = [
     caption:
       "Robin JoLeady seated on an adobe ledge, holding her cowboy hat brim down, in turquoise and brown boots.",
     objectPosition: "76% 42%",
+    gallery: true,
   },
 ];
+
+const galleryOrder = ["doorway", "ledge", "looking", "glance", "smiling"];
+
+export const galleryPhotos = galleryOrder.flatMap((id) => {
+  const photo = photos.find((item) => item.id === id && item.gallery);
+  return photo ? [photo] : [];
+});
 
 export type ShowDate = {
   /** What visitors should read, for example "June 12, 2026". */

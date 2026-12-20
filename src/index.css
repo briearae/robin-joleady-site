@@ -770,8 +770,7 @@
   }
 
   .feature-row,
-  .trio,
-  .pair {
+  .trio {
     display: grid;
     gap: 1rem;
   }
@@ -817,17 +816,12 @@
     aspect-ratio: 3 / 4;
   }
 
-  .feature-court .frame,
-  .band-skull .frame {
+  .feature-ledge .frame {
     aspect-ratio: 3 / 2;
   }
 
   .trio .frame {
     aspect-ratio: 4 / 5;
-  }
-
-  .pair .frame {
-    aspect-ratio: 1 / 1;
   }
 
   @media (min-width: 760px) {
@@ -846,22 +840,14 @@
       aspect-ratio: 2 / 3;
     }
 
-    .feature-court,
-    .feature-court .frame {
+    .feature-ledge,
+    .feature-ledge .frame {
       height: 100%;
     }
 
-    .feature-court .frame {
+    .feature-ledge .frame {
       aspect-ratio: auto;
       min-height: 12rem;
-    }
-
-    .band-skull .frame {
-      aspect-ratio: 16 / 8;
-    }
-
-    .pair {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     }
   }
 

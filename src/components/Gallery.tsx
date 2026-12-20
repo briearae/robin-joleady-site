@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { photos, type Photo } from "../data/siteContent.ts";
+import { galleryPhotos, type Photo } from "../data/siteContent.ts";
 import { IconChevron, IconClose } from "./icons.tsx";
 import { SectionHeading } from "./SectionHeading.tsx";
 
-const feature = ["doorway", "courtyard"];
-const band = ["skull"];
+const feature = ["doorway", "ledge"];
 const trio = ["looking", "glance", "smiling"];
-const pair = ["awards", "ledge"];
-const placed = new Set([...feature, ...band, ...trio, ...pair]);
+const placed = new Set([...feature, ...trio]);
 
 function photoById(id: string): Photo | undefined {
-  return photos.find((photo) => photo.id === id);
+  return galleryPhotos.find((photo) => photo.id === id);
 }
 
 export function Gallery() {
@@ -21,19 +19,19 @@ export function Gallery() {
   const stepRef = useRef<(direction: 1 | -1) => void>(() => {});
   const swipe = useRef<{ x: number; y: number } | null>(null);
 
-  const openIndex = photos.findIndex((photo) => photo.id === openId);
-  const openPhoto = openIndex >= 0 ? photos[openIndex] : undefined;
+  const openIndex = galleryPhotos.findIndex((photo) => photo.id === openId);
+  const openPhoto = openIndex >= 0 ? galleryPhotos[openIndex] : undefined;
   const isOpen = openPhoto !== undefined;
   const announce =
-    isOpen && openPhoto ? `${openIndex + 1} of ${photos.length}. ${openPhoto.caption}` : "";
+    isOpen && openPhoto ? `${openIndex + 1} of ${galleryPhotos.length}. ${openPhoto.caption}` : "";
 
   useEffect(() => {
     stepRef.current = (direction) => {
       setOpenId((current) => {
-        const index = photos.findIndex((photo) => photo.id === current);
+        const index = galleryPhotos.findIndex((photo) => photo.id === current);
         if (index < 0) return current;
-        const next = (index + direction + photos.length) % photos.length;
-        return photos[next]?.id ?? current;
+        const next = (index + direction + galleryPhotos.length) % galleryPhotos.length;
+        return galleryPhotos[next]?.id ?? current;
       });
     };
   });
@@ -103,7 +101,7 @@ export function Gallery() {
     stepRef.current(dx < 0 ? 1 : -1);
   };
 
-  const extras = photos.filter((photo) => !placed.has(photo.id));
+  const extras = galleryPhotos.filter((photo) => !placed.has(photo.id));
 
   return (
     <section id="photos" className="section band-paper" aria-labelledby="photos-title">
@@ -112,19 +110,11 @@ export function Gallery() {
         <div className="gallery-stack">
           <div className="feature-row">
             {feature.map((id) => (
-              <Shot key={id} photo={photoById(id)} className={id === "doorway" ? "feature-door" : "feature-court"} onOpen={setOpenId} />
+              <Shot key={id} photo={photoById(id)} className={id === "doorway" ? "feature-door" : "feature-ledge"} onOpen={setOpenId} />
             ))}
           </div>
-          {band.map((id) => (
-            <Shot key={id} photo={photoById(id)} className="band-skull" onOpen={setOpenId} />
-          ))}
           <div className="trio">
             {trio.map((id) => (
-              <Shot key={id} photo={photoById(id)} onOpen={setOpenId} />
-            ))}
-          </div>
-          <div className="pair">
-            {pair.map((id) => (
               <Shot key={id} photo={photoById(id)} onOpen={setOpenId} />
             ))}
           </div>
@@ -151,7 +141,7 @@ export function Gallery() {
         >
           <div className="lightbox-top">
             <p className="lb-count">
-              {openIndex + 1} of {photos.length}
+              {openIndex + 1} of {galleryPhotos.length}
             </p>
             <button ref={closeRef} type="button" className="icon-btn" onClick={close} aria-label="Close photograph">
               <IconClose />
@@ -184,13 +174,10 @@ export function Gallery() {
 
 const framePosition: Record<string, string> = {
   doorway: "center 46%",
-  courtyard: "center 58%",
-  skull: "28% 50%",
   looking: "40% 42%",
   glance: "44% 40%",
   smiling: "50% 38%",
-  awards: "center 48%",
-  ledge: "80% 46%",
+  ledge: "78% 42%",
 };
 
 function Shot({
