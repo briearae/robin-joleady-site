@@ -94,7 +94,7 @@
     z-index: 30;
     opacity: 0.1;
     mix-blend-mode: overlay;
-    background-image: url("/textures/grain.png");
+    background-image: url("/robin-joleady-site/textures/grain.png");
     background-size: 180px 180px;
   }
 

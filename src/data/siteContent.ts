@@ -6,6 +6,8 @@
  * Leave booking email and phone null until those details are confirmed.
  */
 
+import { assetUrl } from "../lib/asset.ts";
+
 export type NavItem = {
   id: string;
   label: string;
@@ -47,13 +49,13 @@ export const tracks: Track[] = [
   {
     id: "crazy",
     title: "Crazy",
-    src: "/music/track-1.mp3",
+    src: assetUrl("music/track-1.mp3"),
     duration: 177.502041,
   },
   {
     id: "walkin-after-midnight",
     title: "Walkin' After Midnight",
-    src: "/music/track-2.mp3",
+    src: assetUrl("music/track-2.mp3"),
     duration: 279.588571,
   },
 ];
@@ -73,7 +75,7 @@ export type Photo = {
 export const photos: Photo[] = [
   {
     id: "doorway",
-    src: "/photos/07-doorway-full-length.jpg",
+    src: assetUrl("photos/07-doorway-full-length.jpg"),
     width: 1800,
     height: 2700,
     caption:
@@ -83,7 +85,7 @@ export const photos: Photo[] = [
   },
   {
     id: "courtyard",
-    src: "/photos/01-adobe-courtyard-twilight.jpg",
+    src: assetUrl("photos/01-adobe-courtyard-twilight.jpg"),
     width: 2400,
     height: 1600,
     caption:
@@ -93,7 +95,7 @@ export const photos: Photo[] = [
   },
   {
     id: "skull",
-    src: "/photos/06-skull-adobe-wall.jpg",
+    src: assetUrl("photos/06-skull-adobe-wall.jpg"),
     width: 2400,
     height: 1600,
     caption: "A white cattle skull mounted on a sun-baked adobe wall.",
@@ -102,7 +104,7 @@ export const photos: Photo[] = [
   },
   {
     id: "looking",
-    src: "/photos/03-portrait-hat-looking-left.jpg",
+    src: assetUrl("photos/03-portrait-hat-looking-left.jpg"),
     width: 2000,
     height: 1334,
     caption:
@@ -112,7 +114,7 @@ export const photos: Photo[] = [
   },
   {
     id: "glance",
-    src: "/photos/04-portrait-hat-glance.jpg",
+    src: assetUrl("photos/04-portrait-hat-glance.jpg"),
     width: 2000,
     height: 1334,
     caption:
@@ -122,7 +124,7 @@ export const photos: Photo[] = [
   },
   {
     id: "smiling",
-    src: "/photos/05-portrait-hat-smiling.jpg",
+    src: assetUrl("photos/05-portrait-hat-smiling.jpg"),
     width: 2000,
     height: 1334,
     caption:
@@ -132,7 +134,7 @@ export const photos: Photo[] = [
   },
   {
     id: "awards",
-    src: "/photos/02-robin-with-awards.jpg",
+    src: assetUrl("photos/02-robin-with-awards.jpg"),
     width: 2000,
     height: 1948,
     caption:
@@ -142,7 +144,7 @@ export const photos: Photo[] = [
   },
   {
     id: "ledge",
-    src: "/photos/08-adobe-ledge-hat-down.jpg",
+    src: assetUrl("photos/08-adobe-ledge-hat-down.jpg"),
     width: 2200,
     height: 1466,
     caption:

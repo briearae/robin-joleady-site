@@ -25,3 +25,5 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+The production build is hosted at `https://briearae.github.io/robin-joleady-site/`. Vite `base` is `/robin-joleady-site/`, and public files are resolved with that prefix. A push to `main` runs `.github/workflows/deploy-pages.yml` and publishes `dist/` to GitHub Pages. In the repository settings, set Pages to deploy from GitHub Actions.
